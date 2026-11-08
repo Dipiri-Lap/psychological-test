@@ -40,6 +40,7 @@ const TEST_META = {
   lovevillain: { title: '나는 연애할 때 어떤 빌런일까? 연애 빌런·레드플래그 테스트', desc: '12가지 연애 상황으로 알아보는 나의 빌런 유형과 레드플래그 지수 (12문항)', img: '/images/lovevillain/thumb.webp' },
   loveshelf: { title: '내 연애의 유통기한은? 연애 지속력 테스트', desc: '설렘·회복·일상·미래, 4가지 힘으로 보는 나의 연애 지속력 (12문항)', img: '/images/loveshelf/thumb.webp' },
   cutoff: { title: '나의 손절 유형은? 인간관계 손절 테스트', desc: '12가지 인간관계 상황으로 알아보는 나의 손절 유형과 손절 지수 (12문항)', img: '/images/cutoff/thumb.webp' },
+  crush: { title: '짝사랑할 때 나는 어떤 사람? 짝사랑 행동 유형 테스트', desc: '12가지 짝사랑 상황으로 알아보는 나의 행동 유형과 들킬 확률 (12문항)', img: '/images/crush/thumb.webp' },
   moral:      { title: '도덕 정렬 테스트',        desc: '나는 Lawful Good? Chaotic Evil?',      img: '/images/jealousy/thumb.webp' },
   humor:      { title: '유머 스타일 테스트',       desc: '나의 웃음 코드는?',                    img: '/images/jealousy/thumb.webp' },
 };
