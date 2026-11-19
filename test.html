@@ -193,6 +193,10 @@
   <!-- ── Crush (짝사랑 유형) ───────────── -->
   <script src="tests/crush/crush-test.js"></script>
   <script src="tests/crush/crush-config.js"></script>
+  <script src="tests/quitjob/quitjob-test.js"></script>
+  <script src="tests/quitjob/quitjob-config.js"></script>
+  <script src="tests/breakup/breakup-test.js"></script>
+  <script src="tests/breakup/breakup-config.js"></script>
 
   <style>
     /* ── Design Tokens ───────────────────────────────── */
@@ -1658,7 +1662,7 @@
     .ms-footer { margin-top: 16px; font-size: 11px; color: var(--c-muted); text-align: center; line-height: 1.6; }
 
     /* ── Love Villain Stats ────────────────────────── */
-    #lovevillainStats, #loveshelfStats, #cutoffStats, #crushStats {
+    #lovevillainStats, #loveshelfStats, #cutoffStats, #crushStats, #quitjobStats, #breakupStats {
       width: 100%; max-width: 480px;
       background: var(--c-surface);
       border: 2px solid var(--c-border);
@@ -3166,6 +3170,12 @@
 
   <!-- 짝사랑 유형 테스트 -->
   <div id="crushStats" style="display:none; margin-top:28px;"></div>
+
+  <!-- 퇴사각 테스트 -->
+  <div id="quitjobStats" style="display:none; margin-top:28px;"></div>
+
+  <!-- 이별 회복 유형 테스트 -->
+  <div id="breakupStats" style="display:none; margin-top:28px;"></div>
 
   <!-- 꼰대 성분 분석표 -->
   <div id="kkondaeStats" style="display:none; margin-top:28px;"></div>
