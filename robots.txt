@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
+# AI 검색·답변 서비스도 수집을 허용한다 (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
 Sitemap: https://testlab.tmhub.co.kr/sitemap.xml
