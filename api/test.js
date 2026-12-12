@@ -47,6 +47,8 @@ const TEST_META = {
 
 // scripts/build-seo.js 가 만든 테스트별 결과 유형·결과 이미지와 홈 목록
 const SEO = require('./seo-data.json');
+// 테스트별 설명 본문(사람이 쓴 글). 없는 테스트는 기본 섹션만 나온다. { id: { sections: [{ h, p: [] }], faq: [{ q, a }] } }
+const GUIDES = require('./test-guides.json');
 
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -70,10 +72,13 @@ function seoSection(id, seo) {
   const first = types.slice(0, 6).map(item).join('');
   const rest = types.slice(6).map(item).join('');
   const sample = types.slice(0, 3).map(r => r.name).join(', ');
-  const faqs = faqList(seo);
+  const guide = GUIDES[id] || null;
+  const faqs = faqList(seo).concat(guide && guide.faq ? guide.faq : []);
   const related = relatedTests(id, seo.category, 6);
+  const guideHtml = guide && guide.sections ? guide.sections.map(s =>
+    `\n    <h2 class="seo-h2">${esc(s.h)}</h2>${s.p.map(t => `\n    <p class="seo-p">${esc(t)}</p>`).join('')}`).join('') : '';
   return `
-  <section class="seo-info" id="seoInfo">
+  <section class="seo-info" id="seoInfo">${guideHtml}
     <h2 class="seo-h2">이 테스트에서 나올 수 있는 결과 ${types.length}가지</h2>
     <ul class="seo-types">${first}</ul>${rest ? `
     <details class="seo-more"><summary>나머지 ${types.length - 6}가지 더 보기</summary><ul class="seo-types">${rest}</ul></details>` : ''}
@@ -110,13 +115,14 @@ function jsonLd(id, seo, meta, pageUrl, imageUrl) {
   ];
   if (seo) {
     const q = seo.qCount, n = seo.results.length, sample = seo.results.slice(0, 3).map(r => r.name).join(', ');
+    const extra = (GUIDES[id] && GUIDES[id].faq || []).map(f => [f.q, f.a]);
     graph.push({
       '@type': 'FAQPage',
       mainEntity: [
         ['몇 문항이고 얼마나 걸리나요?', `${q}문항이고 ${minutesFor(q)}분 정도면 끝나요. 회원가입 없이 무료로 할 수 있어요.`],
         ['어떤 결과가 나오나요?', `답변을 바탕으로 ${sample} 등 ${n}가지 결과 중 하나가 나와요.`],
         ['결과를 믿어도 되나요?', '재미로 보는 심리테스트예요. 의학적 진단이 아니니 가벼운 참고로만 봐 주세요.']
-      ].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } }))
+      ].concat(extra).map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } }))
     });
   }
   // </script> 로 태그가 끝나 버리지 않도록 '<'를 유니코드 이스케이프한다
