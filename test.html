@@ -3657,7 +3657,7 @@ let answersRaw = [];
   }
 
   // Fill intro
-  document.title = `마음. — ${testData.title}`;
+  document.title = `${testData.title} — 마음.`;
   const introEmojiEl = document.getElementById('introEmoji');
   if (testData.thumb) {
     const img = document.createElement('img');
@@ -3804,6 +3804,8 @@ function updateSEO() {
   const _id = (id)  => document.getElementById(id);
 
   document.title = title;
+  // 서버(api/test.js)가 테스트별 설명·공유 미리보기·구조화 데이터를 이미 넣었으면 덮어쓰지 않는다
+  if (document.getElementById('jsonld').textContent.trim() !== '{}') return;
   _q('meta[property="og:title"]')?.setAttribute('content', title);
   _q('meta[property="og:description"]')?.setAttribute('content', desc);
   _q('meta[property="og:image"]')?.setAttribute('content', thumbUrl);
