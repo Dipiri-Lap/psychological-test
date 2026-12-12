@@ -21,3 +21,5 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://testlab.tmhub.co.kr/sitemap.xml
+
+#DaumWebMasterTool:dc7261d04ad2fc1cb5dd8ea011c54a4173a087f4d424822ab9b5c604d3638c37:uEwY9d4V/BGPkzpGIDivrQ==
